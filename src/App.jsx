@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import './App.css'
 
-function TodoItem({ todo: { id, text } }) {
+function TodoItem({ todo: { id, text }, onDelete }) {
   return (
     <li className="item" id={id} draggable="true">
       <p className="itemText">{text}</p>
       <div className="btns">
-        <button className="removeBtn">❌</button>
+        <button className="removeBtn" onClick={onDelete}>❌</button>
         <button className="editBtn">✏️</button>
       </div>
     </li>
@@ -14,7 +14,7 @@ function TodoItem({ todo: { id, text } }) {
 }
 
 function App() {
-  const [todos, setTodo] = useState([]);
+  const [todos, setTodos] = useState([]);
   const [newTodo, setNewTodo] = useState('');
 
   function addTodo(e) {
@@ -25,12 +25,16 @@ function App() {
 
     const id = crypto.randomUUID().slice(-6);
     const todo = { id: id, text: newTodo };
-    setTodo([...todos, todo])
+    setTodos([...todos, todo])
     setNewTodo('');
     // *______ clear input search value ______*
     e.target.previousElementSibling.value = ''
   }
 
+  function remvoeItem(e){
+    const id = e.target.closest('.item').id
+    setTodos(todos.filter(todo => todo.id !== id))
+  }
   return (
     <div className='app box'>
 
@@ -61,7 +65,7 @@ function App() {
               <h1 id='noTodo'>no todo</h1>
             ) : (
               todos.map(e =>
-                <TodoItem todo={e} key={e.id} />
+                <TodoItem todo={e} key={e.id} onDelete={remvoeItem}/>
               )
             )}
           </ul>
