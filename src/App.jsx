@@ -1,15 +1,39 @@
 import { useState } from 'react'
 import './App.css'
 
-function Hello() {
-  return <h1>hello</h1>;
+function TodoItem({ todo: { id, text } }) {
+  return (
+    <li className="item" id={id} draggable="true">
+      <p className="itemText">{text}</p>
+      <div className="btns">
+        <button className="removeBtn">❌</button>
+        <button className="editBtn">✏️</button>
+      </div>
+    </li>
+  )
 }
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todos, setTodo] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  function addTodo(e) {
+    if (!newTodo.trim()) {
+      e.target.previousElementSibling.value = ''
+      return alert('enter value')
+    }
+
+    const id = crypto.randomUUID().slice(-6);
+    const todo = { id: id, text: newTodo };
+    setTodo([...todos, todo])
+    setNewTodo('');
+    // *______ clear input search value ______*
+    e.target.previousElementSibling.value = ''
+  }
 
   return (
     <div className='app box'>
+
       <div className='toolbar'>
         <input
           type="text"
@@ -17,49 +41,31 @@ function App() {
           className='box'
           placeholder='add new todo'
           spellCheck='false'
+          onChange={e => setNewTodo(e.target.value)}
         />
-        <button id='addBtn' className='box toolBtn'>
+        <button
+          id='addBtn'
+          className='box toolBtn'
+          onClick={addTodo}
+        >
+          {console.log(todos)}
           add
-        </button>
-        <button id='clearDone' className='box toolBtn'>
-          Clear done
-        </button>
-        <button id='reset' className='box toolBtn'>
-          Reset
         </button>
       </div>
 
       <div className='columns'>
         <section className='column tasks box'>
-          <header className='colHead'>
-            <h2 className='colTitle'>Task list</h2>
-            <div counter>
-              <span className='counterLable'>item:</span>
-              <span className='taskCounterValue'>0</span>
-            </div>
-          </header>
-          <ul className='list taskList'></ul>
-          <p className="tip">Take the item and darw to the other column</p>
-        </section>
-
-        <section className='column done box'>
-          <header className='colHead'>
-            <h2 className='colTitle'>done list</h2>
-            <div counter>
-              <span className='counterLable'>item:</span>
-              <span className='doneCounterValue'>0</span>
-            </div>
-          </header>
-          <ul className='list doneList'>
-            <li class="item" id="52dc86" draggable="true">
-              <p class="itemText">fas</p>
-              <div class="btns">
-                <button class="removeBtn">❌</button>
-                <button class="editBtn">✏️</button>
-              </div>
-            </li>
+          <h2 className='colTitle'>Task list</h2>
+          <ul className='list taskList'>
+            {todos.length === 0 ? (
+              <h1 id='noTodo'>no todo</h1>
+            ) : (
+              todos.map(e =>
+                <TodoItem todo={e} key={e.id} />
+              )
+            )}
           </ul>
-          <p className="tip"></p>
+          <p className="tip">Todo list</p>
         </section>
       </div>
     </div>

@@ -61,7 +61,7 @@ h3 {
 /* #region */
 .app {
     background-color: var(--bg-dark);
-    width: 85%;
+    width: 55%;
     min-width: 37rem;
     max-width: 47rem;
     margin: 5% auto;
@@ -91,6 +91,7 @@ h3 {
     background-color: var(--pink);
     padding: 0.2rem 0.7rem;
     transition: background 500ms ease, filter 500ms ease;
+    flex-grow: 1;
 }
 
 .toolBtn:hover {
@@ -102,7 +103,7 @@ h3 {
     background-color: var(--item-bg);
     color: var(--color-text);
     text-align: center;
-    flex-grow: 3;
+    flex-grow: 2;
 }
 
 #addInput:focus {
@@ -155,7 +156,6 @@ h3 {
     translate: -50% ;
     transform:  rotate(-45deg);
     text-wrap: nowrap;
-    display: none;
 }
 
 .list {
