@@ -36,7 +36,7 @@ button {
     background-color: inherit;
 }
 
-input{
+input {
     cursor: text;
     border: none;
     font-size: 1.1rem;
@@ -147,14 +147,14 @@ h3 {
     justify-content: space-between;
 }
 
-#noTodo{
+#noTodo {
     color: var(--orange);
     font-size: 3.5rem;
     position: absolute;
     top: 34%;
     left: 50%;
-    translate: -50% ;
-    transform:  rotate(-45deg);
+    translate: -50%;
+    transform: rotate(-45deg);
     text-wrap: nowrap;
 }
 
@@ -165,19 +165,20 @@ h3 {
     gap: 0.5rem;
     min-height: 17rem;
 }
+
 .list {
-  max-height: 17rem;
-  overflow-y: auto;
-  padding-right: 0.5rem;
+    max-height: 17rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
 }
 
 .list::-webkit-scrollbar {
-  width: 5px;
+    width: 5px;
 }
 
 .list::-webkit-scrollbar-thumb {
-  background: var(--pink);
-  border-radius: 3px;
+    background: var(--pink);
+    border-radius: 3px;
 }
 
 .tip {
